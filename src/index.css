@@ -1,0 +1,233 @@
+@import "tailwindcss";
+
+@theme {
+  /* Palette tokens from Aurelia Stitch design */
+  --color-antique-ivory: #F5EFE7;
+  --color-warm-cream: #EDE3D8;
+  --color-dusty-rose: #D8B9B5;
+  --color-muted-blush: #E8D5D1;
+  --color-burgundy: #632C3B;
+  --color-chocolate-brown: #4A332B;
+  --color-soft-sage: #A6A58C;
+
+  --color-primary: #632C3B;
+  --color-on-primary: #F5EFE7;
+  --color-secondary: #D8B9B5;
+  --color-on-secondary: #4A332B;
+  --color-tertiary: #A6A58C;
+  --color-on-tertiary: #2A1710;
+
+  --color-surface: #F5EFE7;
+  --color-surface-container-low: #EDE3D8;
+  --color-surface-container: #E8D5D1;
+  --color-on-surface: #4A332B;
+  --color-on-surface-variant: #5A4139;
+  --color-outline: #8B716E;
+  --color-outline-variant: #D8B9B5;
+
+  --color-error: #BA1A1A;
+  --color-on-error: #FFFFFF;
+  --color-success: #3B6939;
+  --color-on-success: #FFFFFF;
+  --color-warning: #7D5700;
+  --color-on-warning: #FFFFFF;
+
+  /* Spacing tokens */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 64px;
+  --spacing-page-margin: 24px;
+
+  /* Typography */
+  --font-wordmark: "Pinyon Script", cursive, serif;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-headline: "Cormorant Garamond", Georgia, serif;
+  --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-label: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Border radius */
+  --radius-none: 0px;
+  --radius-sm: 2px;
+  --radius-DEFAULT: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  /* Motion */
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-surface-exit: cubic-bezier(0.3, 0, 1, 1);
+  --default-transition-duration: 180ms;
+}
+
+@utility text-wordmark-lg {
+  font-size: 44px;
+  line-height: 48px;
+  letter-spacing: 0.5px;
+  font-weight: 400;
+}
+
+@utility text-wordmark-lg-mobile {
+  font-size: 32px;
+  line-height: 36px;
+  letter-spacing: 0.25px;
+  font-weight: 400;
+}
+
+@utility text-display-lg {
+  font-size: 60px;
+  line-height: 64px;
+  letter-spacing: -0.5px;
+  font-weight: 500;
+}
+
+@utility text-display-lg-mobile {
+  font-size: 32px;
+  line-height: 36px;
+  letter-spacing: -0.25px;
+  font-weight: 500;
+}
+
+@utility text-display-md {
+  font-size: 44px;
+  line-height: 48px;
+  letter-spacing: -0.25px;
+  font-weight: 500;
+}
+
+@utility text-display-md-mobile {
+  font-size: 28px;
+  line-height: 34px;
+  letter-spacing: 0px;
+  font-weight: 500;
+}
+
+@utility text-headline-lg {
+  font-size: 36px;
+  line-height: 42px;
+  letter-spacing: -0.25px;
+  font-weight: 600;
+}
+
+@utility text-headline-lg-mobile {
+  font-size: 26px;
+  line-height: 32px;
+  letter-spacing: 0px;
+  font-weight: 600;
+}
+
+@utility text-headline-md {
+  font-size: 26px;
+  line-height: 32px;
+  letter-spacing: 0px;
+  font-weight: 600;
+}
+
+@utility text-headline-sm {
+  font-size: 20px;
+  line-height: 26px;
+  letter-spacing: 0px;
+  font-weight: 600;
+}
+
+@utility text-body-lg {
+  font-size: 17px;
+  line-height: 28px;
+  letter-spacing: 0px;
+  font-weight: 400;
+}
+
+@utility text-body-md {
+  font-size: 15px;
+  line-height: 24px;
+  letter-spacing: 0px;
+  font-weight: 400;
+}
+
+@utility text-body-sm {
+  font-size: 13px;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+  font-weight: 400;
+}
+
+@utility text-label-lg {
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: 1px;
+  font-weight: 500;
+}
+
+@utility text-label-md {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.8px;
+  font-weight: 500;
+}
+
+@utility text-label-sm {
+  font-size: 12px;
+  line-height: 14px;
+  letter-spacing: 0.8px;
+  font-weight: 500;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #F5EFE7;
+    color: #4A332B;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 2px solid #632C3B;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 260ms cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 280ms cubic-bezier(0.2, 0, 0, 1) forwards;
+}
